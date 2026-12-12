@@ -1,0 +1,22 @@
+{
+  "name": "core",
+  "description": "The template corpus: one example entry and an empty notes store. Replace with what the corpus holds.",
+  "entry_id": "{store}/{slug}",
+  "provenance": "Template; no real data. A fork says where its data comes from, who owns it, and how it is versioned.",
+  "stores": [
+    {
+      "id": "entries",
+      "type": "files",
+      "path": "data/entries/",
+      "access": "read",
+      "description": "One markdown file per entry, frontmatter first. Pinned: improve upstream, not in place."
+    },
+    {
+      "id": "notes",
+      "type": "files",
+      "path": "data/notes/",
+      "access": "write",
+      "description": "The project's own working notes on this corpus; seeded once, then project-owned."
+    }
+  ]
+}

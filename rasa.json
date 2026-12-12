@@ -1,0 +1,43 @@
+{
+  "$schema": "https://rasa-os.github.io/schema/rasa.schema.v1.json",
+  "contract_version": "1.4.0",
+  "name": "rasa.corpus.core",
+  "version": "0.1.0",
+  "kind": "corpus",
+  "nature": "brain",
+  "aliases": [
+    "corpus-core"
+  ],
+  "description": "RasaOS · Corpus · Core. The canonical template every corpus forks from (canon SA-038 §6a): data a brain uses, kept apart from what teaches it. corpus.json names the stores (files, sqlite, postgres via a named connection, vector); the data for in-repo stores lives under data/; content/skills/ carries the skill that tells brains how to use it. Installed by bin/init: read stores to .rasa/corpora/<name>/, write stores seeded once to corpora/<name>/.",
+  "source": {
+    "repo": "https://github.com/RasaOS/corpus-core",
+    "branch": "main"
+  },
+  "tier": "Pro",
+  "capabilities": [
+    "corpus.core"
+  ],
+  "permissions": [],
+  "rasa": {
+    "shape_pattern": "corpus",
+    "template": true,
+    "note": "Fork: rename core → <name> in rasa.json (name rasa.corpus.<name>, aliases, source, capabilities), corpus.json name, and the skill folder <name>-corpus. Replace data/ and the stores. Gate: <rasa.core checkout>/content/bin/rasa check --root . (it validates nature, corpus.json, store paths, the skill, and runs bin/check-manifest)."
+  },
+  "element": {
+    "description": "Files mirrored into the install target (ELEMENT_CONTRACT §7). corpus.json stores are installed by bin/init (CO-004), not listed here.",
+    "files": [
+      {
+        "from": "content/skills/core-corpus/",
+        "to": ".claude/skills/core-corpus/",
+        "policy": "directory-mirror",
+        "note": "How a brain finds, reads, cites and writes this corpus. bin/init mirrors it to .agents/skills/ too."
+      }
+    ]
+  },
+  "seed": {
+    "files": []
+  },
+  "scaffold": {
+    "directories": []
+  }
+}
